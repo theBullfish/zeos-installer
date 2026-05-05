@@ -1,0 +1,21 @@
+# Rust / Tauri
+gui/src-tauri/target/
+gui/src-tauri/gen/
+
+# Node
+gui/node_modules/
+gui/dist/
+gui/.vite/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Test artifacts
+/tmp/zeos-installer-test/

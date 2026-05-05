@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zeos Installer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main id="app">
+    <!-- screen: welcome -->
+    <section id="welcome" class="screen active">
+      <h1>Zeos Installer</h1>
+      <p class="lede">
+        This will help you put Zeos on a USB stick or install it
+        alongside your current operating system. Your existing files
+        won't be touched.
+      </p>
+      <div class="actions">
+        <button class="primary" data-go="check">Begin</button>
+      </div>
+    </section>
+
+    <!-- screen: compatibility check -->
+    <section id="check" class="screen">
+      <h1>Checking your machine</h1>
+      <p class="lede">Making sure Zeos can boot here.</p>
+      <ul id="check-results" class="results"></ul>
+      <div class="actions">
+        <button class="ghost" data-go="welcome">Back</button>
+        <button id="check-continue" class="primary" data-go="mode" disabled>Continue</button>
+      </div>
+    </section>
+
+    <!-- screen: mode selector -->
+    <section id="mode" class="screen">
+      <h1>What do you want to do?</h1>
+      <div class="cards">
+        <button class="card" data-go="make-usb">
+          <div class="card-icon">💾</div>
+          <h2>Make a USB stick</h2>
+          <p>Build a Zeos USB you can boot from on any computer.</p>
+        </button>
+        <button class="card" data-go="install">
+          <div class="card-icon">🖥️</div>
+          <h2>Install dual-boot</h2>
+          <p>Add Zeos to this computer next to your current OS.</p>
+        </button>
+      </div>
+      <div class="actions">
+        <button class="ghost" data-go="check">Back</button>
+      </div>
+    </section>
+
+    <!-- screen: make-usb -->
+    <section id="make-usb" class="screen">
+      <h1>Make a Zeos USB</h1>
+      <p class="lede">Pick the kernel and a USB stick. We'll build the image and flash it.</p>
+
+      <div class="field">
+        <label>Zeos kernel (BOOTZ.EFI)</label>
+        <div class="row">
+          <input id="usb-bootz" type="text" placeholder="Click Browse to pick BOOTZ.EFI" readonly />
+          <button class="ghost" id="usb-bootz-pick">Browse…</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Z+ programs folder (optional)</label>
+        <div class="row">
+          <input id="usb-programs" type="text" placeholder="Click Browse to pick programs/ folder" readonly />
+          <button class="ghost" id="usb-programs-pick">Browse…</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Target USB stick</label>
+        <div class="row">
+          <select id="usb-device">
+            <option value="">— refresh to scan —</option>
+          </select>
+          <button class="ghost" id="usb-device-refresh">Refresh</button>
+        </div>
+        <p class="hint">All data on the chosen stick will be erased.</p>
+      </div>
+
+      <div class="actions">
+        <button class="ghost" data-go="mode">Back</button>
+        <button id="usb-go" class="primary" disabled>Build &amp; Flash</button>
+      </div>
+
+      <div id="usb-progress" class="progress hidden">
+        <div class="bar"><div class="bar-fill" style="width:0%"></div></div>
+        <pre id="usb-log" class="log"></pre>
+      </div>
+    </section>
+
+    <!-- screen: install -->
+    <section id="install" class="screen">
+      <h1>Install Zeos for dual-boot</h1>
+      <p class="lede">Adds Zeos to this computer's boot menu. Your current OS keeps booting normally.</p>
+
+      <div class="field">
+        <label>Zeos kernel (BOOTZ.EFI)</label>
+        <div class="row">
+          <input id="install-bootz" type="text" placeholder="Click Browse to pick BOOTZ.EFI" readonly />
+          <button class="ghost" id="install-bootz-pick">Browse…</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>EFI partition</label>
+        <div class="row">
+          <select id="install-partition">
+            <option value="">auto-detect</option>
+          </select>
+          <button class="ghost" id="install-partition-refresh">Refresh</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="ghost" data-go="mode">Back</button>
+        <button id="install-go" class="primary" disabled>Install</button>
+      </div>
+
+      <div id="install-progress" class="progress hidden">
+        <div class="bar"><div class="bar-fill" style="width:0%"></div></div>
+        <pre id="install-log" class="log"></pre>
+      </div>
+    </section>
+
+    <!-- screen: done -->
+    <section id="done" class="screen">
+      <h1 id="done-title">All done</h1>
+      <p id="done-message" class="lede"></p>
+      <div class="actions">
+        <button class="primary" data-go="welcome">Start over</button>
+        <button class="ghost" id="quit">Close</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
